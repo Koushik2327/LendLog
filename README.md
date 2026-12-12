@@ -23,7 +23,7 @@ LendLog is a personal lending tracker for books, tools, and other items you lend
 | Frontend | React, Vite, JavaScript, CSS |
 | Backend | Node.js, Express.js |
 | Database | MongoDB Atlas with the official Node.js driver |
-| API communication | Fetch API |
+| API communication | Axios |
 | API testing | Postman |
 | Code checks | ESLint |
 | AI development | Code0 with Codex as the AI provider |
@@ -31,7 +31,7 @@ LendLog is a personal lending tracker for books, tools, and other items you lend
 
 ## Architecture
 
-The React app sends requests to the Express REST API under `/api/items`. In development, Vite proxies those requests to Express on port 5000. Express validates writes and stores loan records in the `lendlog.items` MongoDB collection. The frontend calculates overdue status from the due date and return status.
+The React app uses Axios to send requests to the Express REST API under `/api/items`. In development, Vite proxies those requests to Express on port 5000. Express validates writes and stores loan records in the `lendlog.items` MongoDB collection. The frontend calculates overdue status from the due date and return status.
 
 ```mermaid
 flowchart LR
@@ -182,7 +182,7 @@ The four reviews used **Code0** in Visual Studio Code with **Codex** as the AI p
 
 ### Activity 2 – React effect and ESLint review
 
-**[Code0 prompt and review](screenshots/code0-activity-2.png)** – Trace the initial fetch and refreshes after writes in App.jsx. Check redundant state updates, lint issues, and error handling.
+**[Code0 prompt and review](screenshots/code0-activity-2.png)** – Trace the initial data load and refreshes after writes in App.jsx. Check redundant state updates, lint issues, and error handling.
 
 **Recommendations.** Guard against stale responses, distinguish a successful write from a failed refresh, and handle empty or non-JSON responses.
 
